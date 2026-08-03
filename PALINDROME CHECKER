@@ -1,0 +1,29 @@
+public class PalindromeCheck {
+
+    public static boolean isPalindrome(String str) {
+        // Convert to lowercase and remove spaces for uniformity
+        str = str.toLowerCase().replaceAll("\\s+", "");
+
+        int left = 0;
+        int right = str.length() - 1;
+
+        while (left < right) {
+            if (str.charAt(left) != str.charAt(right)) {
+                return false; // mismatch found
+            }
+            left++;
+            right--;
+        }
+        return true; // no mismatches
+    }
+
+    public static void main(String[] args) {
+        String test1 = "madam";
+        String test2 = "hello";
+        String test3 = "A man a plan a canal Panama";
+
+        System.out.println(test1 + " → " + isPalindrome(test1)); // true
+        System.out.println(test2 + " → " + isPalindrome(test2)); // false
+        System.out.println(test3 + " → " + isPalindrome(test3)); // true
+    }
+}
